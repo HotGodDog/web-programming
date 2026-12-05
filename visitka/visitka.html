@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Конструктор визиток</title>
+  <link rel="stylesheet" href="visitka.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="form">
+    <h2>Конструктор визиток</h2>
+
+    <label>Наименование организации</label>
+    <input type="text" id="org" value="ООО Ориентир">
+
+    <label>Фамилия, имя, отчество</label>
+    <input type="text" id="fio" value="Федоров Иван Семенович">
+
+    <label>Выравнивание ФИО</label>
+    <div class="row">
+      <label><input type="radio" name="alignName" value="left" checked> Лево</label>
+      <label><input type="radio" name="alignName" value="center"> Центр</label>
+      <label><input type="radio" name="alignName" value="right"> Право</label>
+    </div>
+
+    <label>Размер шрифта ФИО</label>
+    <div class="row">
+      <label><input type="radio" name="sizeName" value="14px"> 14</label>
+      <label><input type="radio" name="sizeName" value="16px" checked> 16</label>
+      <label><input type="radio" name="sizeName" value="18px"> 18</label>
+    </div>
+
+    <label>Цвет ФИО</label>
+    <div class="row">
+      <label class="color" style="background:#000"><input type="radio" name="colorName" value="#000" checked><span></span></label>
+      <label class="color" style="background:#1e3a5f"><input type="radio" name="colorName" value="#1e3a5f"><span></span></label>
+      <label class="color" style="background:#e91e63"><input type="radio" name="colorName" value="#e91e63"><span></span></label>
+      <label class="color" style="background:#4caf50"><input type="radio" name="colorName" value="#4caf50"><span></span></label>
+      <label class="color" style="background:#ff9800"><input type="radio" name="colorName" value="#ff9800"><span></span></label>
+      <label class="color" style="background:#9c27b0"><input type="radio" name="colorName" value="#9c27b0"><span></span></label>
+    </div>
+
+    <label>Должность</label>
+    <input type="text" id="post" value="Менеджер по развитию">
+
+    <label>Выравнивание должности</label>
+    <div class="row">
+      <label><input type="radio" name="alignPost" value="left" checked> Лево</label>
+      <label><input type="radio" name="alignPost" value="center"> Центр</label>
+      <label><input type="radio" name="alignPost" value="right"> Право</label>
+    </div>
+
+    <label>Размер шрифта должности</label>
+    <div class="row">
+      <label><input type="radio" name="sizePost" value="12px"> 12</label>
+      <label><input type="radio" name="sizePost" value="13px" checked> 13</label>
+      <label><input type="radio" name="sizePost" value="14px"> 14</label>
+    </div>
+
+    <label>Цвет должности</label>
+    <div class="row">
+      <label class="color" style="background:#000"><input type="radio" name="colorPost" value="#000" checked><span></span></label>
+      <label class="color" style="background:#333"><input type="radio" name="colorPost" value="#333"><span></span></label>
+      <label class="color" style="background:#666"><input type="radio" name="colorPost" value="#666"><span></span></label>
+      <label class="color" style="background:#999"><input type="radio" name="colorPost" value="#999"><span></span></label>
+    </div>
+
+    <label>Телефон</label>
+    <input type="text" id="phone" value="8 (999) 123-45-67">
+
+    <label>Email</label>
+    <input type="email" id="email" value="fedorov.i@orientir.org">
+    <label><input type="checkbox" id="showEmail" checked> Отображать</label>
+
+    <label>Адрес</label>
+    <input type="text" id="addr" value="Иркутск, Байкальская, 421, оф. 12">
+    <label><input type="checkbox" id="showAddr" checked> Отображать</label>
+
+    <button onclick="apply()">Применить</button>
+  </div>
+
+  <div class="preview-wrap">
+    <div class="card" id="card">
+      <div class="card-org" id="outOrg"></div>
+      <div class="card-name" id="outName"></div>
+      <div class="card-post" id="outPost"></div>
+      <div class="card-line" id="outPhone"></div>
+      <div class="card-line" id="outEmail"></div>
+      <div class="card-line" id="outAddr"></div>
+    </div>
+  </div>
+</div>
+
+<script src="visitka.js"></script>
+</body>
+</html>
