@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сапёр</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>Сапёр</h1>
+
+    <div class="toolbar">
+      <span id="mineCounter">Мин: 20</span>
+      <button id="restartButton" type="button">Новая игра</button>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">Сделайте первый ход</p>
+
+    <div id="board" class="board" tabindex="0" role="grid" aria-label="Игровое поле 12 на 12"></div>
+
+    <div class="help">
+      <p>Левая кнопка мыши - открыть ячейку, правая - поставить или убрать флажок.</p>
+      <p>Стрелки - перемещение курсора, Пробел или Enter - открыть, Ctrl + Пробел или Ctrl + Enter - флажок.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
