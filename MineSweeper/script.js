@@ -64,6 +64,28 @@ function getNeighbors(index) {
   return result;
 }
 
+// Формирует координаты хода для detail события
+function getMoveDetail(index) {
+  return {
+    index: index,
+    row: Math.floor(index / SIZE),
+    col: index % SIZE
+  };
+}
+
+// Отправляет событие первого или очередного хода
+function makeMove(index) {
+  var cell = cells[index];
+  if (gameOver || cell.open || cell.flag) {
+    return;
+  }
+
+  var eventName = started ? 'mine.step' : 'mine.start';
+  document.dispatchEvent(new CustomEvent(eventName, {
+    detail: getMoveDetail(index)
+  }));
+}
+
 // Расставляет мины после первого хода, не задевая выбранную область
 function placeMines(firstIndex) {
   var allowed = [];
@@ -105,13 +127,11 @@ function openCell(index) {
     return;
   }
 
-  if (!started) {
-    placeMines(index);
-  }
-
   if (cell.mine) {
     cell.open = true;
-    loseGame(index);
+    var detail = getMoveDetail(index);
+    detail.result = 'lose';
+    document.dispatchEvent(new CustomEvent('mine.end', { detail: detail }));
     return;
   }
 
@@ -154,27 +174,11 @@ function toggleFlag(index) {
   render();
 }
 
-function loseGame(explodedIndex) {
-  gameOver = true;
-  board.classList.add('finished');
-  statusText.textContent = 'Вы проиграли. Попробуйте ещё раз!';
-
-  for (var i = 0; i < cells.length; i++) {
-    if (cells[i].mine) {
-      cells[i].open = true;
-    }
-  }
-
-  cells[explodedIndex].exploded = true;
-  render();
-}
-
 function checkWin() {
   if (openedCount === SIZE * SIZE - MINE_COUNT) {
-    gameOver = true;
-    board.classList.add('finished');
-    statusText.textContent = 'Победа! Все безопасные ячейки открыты.';
-    render();
+    document.dispatchEvent(new CustomEvent('mine.end', {
+      detail: { result: 'win' }
+    }));
   }
 }
 
@@ -223,6 +227,40 @@ function render() {
   mineCounter.textContent = 'Мин: ' + MINE_COUNT + ' | Флажков: ' + flags;
 }
 
+// Обработчик mine.start: расставляет мины и выполняет первый ход
+document.addEventListener('mine.start', function (event) {
+  var index = event.detail.index;
+  placeMines(index);
+  openCell(index);
+});
+
+// Обработчик mine.step: выполняет очередной ход
+document.addEventListener('mine.step', function (event) {
+  openCell(event.detail.index);
+});
+
+// Обработчик mine.end: завершает игру с переданным результатом
+document.addEventListener('mine.end', function (event) {
+  var result = event.detail.result;
+  gameOver = true;
+  board.classList.add('finished');
+
+  if (result === 'lose') {
+    statusText.textContent = 'Вы проиграли. Попробуйте ещё раз!';
+
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i].mine) {
+        cells[i].open = true;
+      }
+    }
+    cells[event.detail.index].exploded = true;
+  } else {
+    statusText.textContent = 'Победа! Все безопасные ячейки открыты.';
+  }
+
+  render();
+});
+
 board.addEventListener('click', function (event) {
   var element = event.target.closest('.cell');
   if (!element) {
@@ -231,7 +269,7 @@ board.addEventListener('click', function (event) {
 
   cursor = Number(element.dataset.index);
   board.focus();
-  openCell(cursor);
+  makeMove(cursor);
 });
 
 board.addEventListener('contextmenu', function (event) {
@@ -270,7 +308,7 @@ board.addEventListener('keydown', function (event) {
     if (event.ctrlKey) {
       toggleFlag(cursor);
     } else {
-      openCell(cursor);
+      makeMove(cursor);
     }
     return;
   }
