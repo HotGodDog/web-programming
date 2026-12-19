@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пазл</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <div class="header">
+      <h1>Пазл</h1>
+      <button id="restartButton" type="button">Начать заново</button>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">Перетащите фрагменты на игровое поле</p>
+
+    <div class="play-area">
+      <section>
+        <h2>Фрагменты</h2>
+        <div id="pieces" class="pieces" aria-label="Перемешанные фрагменты"></div>
+      </section>
+
+      <section>
+        <h2>Игровое поле 9 × 6</h2>
+        <div id="board" class="board" aria-label="Поле для сборки пазла"></div>
+      </section>
+    </div>
+
+    <p class="help">Перетащите фрагмент на нужную клетку. Чтобы убрать его с поля, перетащите обратно влево.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
